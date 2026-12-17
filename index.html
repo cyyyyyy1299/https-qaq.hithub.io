@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0c">
+<title>末世异能天赋测试</title>
+<style>
+  :root{
+    --bg:#0a0a0c; --panel:#16161a; --line:#2a2a33; --line-hot:#3d3d49;
+    --text:#e8e8ea; --dim:#9a9aa5; --mute:#6a6a76;
+    --amber:#ffb020; --rust:#ff4d2d; --toxic:#37d67a; --steel:#4da6ff;
+    --mono:'SF Mono','Cascadia Mono',Consolas,'Roboto Mono',monospace;
+    --sans:'PingFang SC','Microsoft YaHei','Helvetica Neue',sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--bg);color:var(--text);font-family:var(--sans);
+    min-height:100vh;min-height:100dvh;display:flex;align-items:center;
+    justify-content:center;padding:24px;position:relative;overflow:hidden;
+  }
+  body::before{
+    content:'';position:fixed;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,176,32,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,176,32,.05) 1px,transparent 1px);
+    background-size:34px 34px;
+    mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 25%,transparent 100%);
+    -webkit-mask-image:radial-gradient(ellipse 70% 55% at 50% 0%,#000 25%,transparent 100%);
+  }
+  body::after{
+    content:'';position:fixed;inset:0;pointer-events:none;opacity:.4;
+    background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);
+  }
+  .box{
+    position:relative;z-index:2;width:100%;max-width:480px;
+    background:linear-gradient(160deg,#1c1c22,#16161a);
+    border:1px solid var(--line);border-radius:4px;overflow:hidden;
+  }
+  .box::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+    background:repeating-linear-gradient(-45deg,var(--amber) 0 10px,#0a0a0c 10px 20px);
+    background-size:20px 20px;opacity:.85}
+  .head{padding:26px 24px 18px}
+  .brand{display:flex;align-items:center;gap:9px;font-family:var(--mono);
+    font-size:11px;letter-spacing:3px;color:var(--amber);margin-bottom:14px}
+  .dot{width:8px;height:8px;background:var(--rust);border-radius:50%;
+    box-shadow:0 0 10px var(--rust);animation:p 2s infinite}
+  @keyframes p{0%,100%{opacity:1}50%{opacity:.35}}
+  h1{font-size:28px;font-weight:900;letter-spacing:1px;margin-bottom:8px;
+    background:linear-gradient(180deg,#fff 10%,var(--amber) 95%);
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{font-size:13px;color:var(--dim);line-height:1.75}
+  .status{margin:0 24px 18px;padding:14px 15px;border-radius:3px;
+    font-family:var(--mono);font-size:12.5px;line-height:1.7;letter-spacing:.3px}
+  .status.wait{background:rgba(255,176,32,.07);border:1px solid rgba(255,176,32,.28);color:var(--amber)}
+  .status.on{background:rgba(55,214,122,.08);border:1px solid rgba(55,214,122,.3);color:var(--toxic)}
+  .status.off{background:rgba(255,77,45,.07);border:1px solid rgba(255,77,45,.28);color:var(--rust)}
+  .links{padding:0 24px 6px;display:flex;flex-direction:column;gap:9px}
+  a.btn{
+    display:block;text-align:center;text-decoration:none;
+    font-family:var(--mono);font-size:14px;font-weight:700;letter-spacing:2px;
+    padding:14px;border-radius:3px;transition:filter .2s,transform .12s;
+  }
+  a.btn:active{transform:translateY(1px)}
+  .primary{background:var(--amber);color:#14140f}
+  .primary:hover{filter:brightness(1.1)}
+  .ghost{background:transparent;color:var(--dim);border:1px solid var(--line-hot)}
+  .ghost:hover{color:var(--amber);border-color:var(--amber)}
+  .ghost[aria-disabled="true"]{opacity:.4;pointer-events:none}
+  .hint{margin:16px 24px 0;padding:13px 14px;background:rgba(255,77,45,.05);
+    border:1px solid rgba(255,77,45,.22);border-radius:3px;
+    font-size:11.5px;line-height:1.8;color:#b09088}
+  .hint b{color:var(--rust);display:block;margin-bottom:4px;font-size:11px;letter-spacing:1px}
+  .foot{margin:18px 24px 24px;padding-top:15px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:10px;color:#4a4a55;line-height:1.9}
+  .foot a{color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="box">
+  <div class="head">
+    <div class="brand"><span class="dot"></span>APOCALYPSE · GIFT</div>
+    <h1>末世异能天赋测试</h1>
+    <p class="sub">18 道生存抉择题 · 12 种异能谱系 · 六维雷达图<br>一客一码管理系统</p>
+  </div>
+
+  <div id="status" class="status wait">正在检测本地服务状态…</div>
+
+  <div class="links">
+    <a id="linkTest" class="btn primary" href="http://localhost:8788/">进入测试页面</a>
+    <a id="linkAdmin" class="btn ghost" href="http://localhost:8788/admin">管理后台</a>
+  </div>
+
+  <div class="hint">
+    <b>⚠ 首次使用</b>
+    请先双击项目文件夹「末世异能测试」中的 <b>启动服务.bat</b>，
+    服务启动后本页面会自动检测到。若浏览器拦截了弹窗，请手动允许。
+  </div>
+
+  <div class="foot">
+    项目路径：桌面\末世异能测试<br>
+    后台账号密码见：末世异能测试\data\admin-credentials.txt<br>
+    本内容纯属虚构，仅供娱乐参考 · 不预测未来 · 不提供占卜/算命服务
+  </div>
+</div>
+
+<script>
+  var BASE = 'http://localhost:8788';
+  var el = document.getElementById('status');
+  var lt = document.getElementById('linkTest');
+  var la = document.getElementById('linkAdmin');
+
+  function setStatus(cls, html) { el.className = 'status ' + cls; el.innerHTML = html; }
+
+  function check() {
+    fetch(BASE + '/api/health', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+      .then(function (j) {
+        setStatus('on', '● 服务运行中 &nbsp;|&nbsp; ' + j.questions + ' 道题 · ' +
+          j.talents + ' 种异能谱系<br>点击上方按钮即可进入');
+      })
+      .catch(function () {
+        setStatus('off', '✕ 本地服务未启动<br>请双击「启动服务.bat」后刷新本页');
+        lt.setAttribute('aria-disabled', 'true');
+        la.setAttribute('aria-disabled', 'true');
+      });
+  }
+
+  check();
+  setInterval(check, 5000);
+</script>
+</body>
+</html>
